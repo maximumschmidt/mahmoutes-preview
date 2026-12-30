@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="de" data-variant="final">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mahmoutes – Physiotherapie &amp; Trainingstherapie in Regensburg</title>
+<meta name="description" content="Physiotherapie und Trainingstherapie im CANDIS Ärztehaus I in Regensburg: Krankengymnastik, Manuelle Therapie, Lymphdrainage, KGG, Return to Sport, Kurse und kostenloses Probetraining.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Mahmoutes – Physiotherapie &amp; Trainingstherapie in Regensburg">
+<meta property="og:description" content="Physiotherapie und Trainingstherapie im CANDIS Ärztehaus I in Regensburg: Krankengymnastik, Manuelle Therapie, Lymphdrainage, KGG, Return to Sport, Kurse und kostenloses Probetraining.">
+<meta property="og:image" content="./assets/img/praxis-empfang.webp">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/archivo.woff2">
+<style>@font-face{font-family:"Archivo";src:url("./assets/fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}</style>
+<link rel="stylesheet" href="./assets/css/shared.css">
+<style>
+:root{
+  --blue:#436085;--navy:#0e1722;
+  --bg:#fff;--bg2:#f0f3f7;--card:#fff;--ink:#0f1a26;--mute:#55657a;--label:#436085;--line:#d3dbe4;--rule:#0f1a26;
+  --cta:#436085;--cta-ink:#fff;--cta-hover:#34506f;--field:#fff;--field-line:#b9c4d0;--error:#b3261e;--open:#3f8f5f;--foot:#0e1722;
+  --photo:#e6e8eb;--on-blue:#e4ebf3;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:16px;--focus:var(--label);color-scheme:light;
+  /* layout: heavy condensed capitals for headlines, calm sentence-case text, hairline-ruled lists.
+     One solid blue panel carries the two paths; sections alternate between page and tint; the footer is always navy. */
+}
+:root[data-theme="dark"]{--bg:#0e1722;--bg2:#131f2d;--card:#1b2b3f;--ink:#fff;--mute:#93a7bd;--label:#bcd0e4;--line:rgba(188,208,228,.2);--rule:rgba(188,208,228,.5);--cta:#fff;--cta-ink:#0e1722;--cta-hover:#d9e4ee;--field:#0e1722;--field-line:rgba(188,208,228,.38);--error:#f0b8b2;--open:#74ad8c;--foot:#090f17;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1722;--bg2:#131f2d;--card:#1b2b3f;--ink:#fff;--mute:#93a7bd;--label:#bcd0e4;--line:rgba(188,208,228,.2);--rule:rgba(188,208,228,.5);--cta:#fff;--cta-ink:#0e1722;--cta-hover:#d9e4ee;--field:#0e1722;--field-line:rgba(188,208,228,.38);--error:#f0b8b2;--open:#74ad8c;--foot:#090f17;color-scheme:dark}}
+html{scroll-padding-top:16px}
+body{font-family:var(--font);font-size:1rem;line-height:1.5;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+a{text-underline-offset:3px;text-decoration-thickness:1px}
+.h{font-stretch:70%;font-weight:800;text-transform:uppercase;line-height:.94}
+.lab{font-stretch:112%;font-size:.6875rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--label);line-height:1.4}
+
+/* header */
+.top{background:var(--bg)}
+.top__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;padding-top:2px}
+.brand{display:flex;align-items:center;gap:10px;min-height:48px;text-decoration:none;--logo-accent:var(--label)}
+.brand .logo{height:22px}
+.brand__n{font-stretch:70%;font-weight:800;font-size:1.375rem;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.mk{display:none}
+:root:not([data-logo]) .mk-person,:root[data-logo="gelenk"] .mk-gelenk,:root[data-logo="falte"] .mk-falte,:root[data-logo="person"] .mk-person,:root[data-logo="kurve"] .mk-kurve{display:block}
+.nav{display:none}
+.tel{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:.9375rem;text-decoration:none}
+.top__meta{flex:1 0 100%;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:7px;border-block:1px solid var(--line)}
+.place{min-width:0;font-size:.8125rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{font-size:.8125rem;white-space:nowrap}
+.status::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;background:var(--mute);vertical-align:1px}
+.status.is-open::before{background:var(--open)}
+.status:empty{display:none}
+
+/* hero: headline, then one photo per path with the blue panel over their lower edge */
+.hero{display:grid;grid-template-columns:minmax(0,1fr)}
+.hero__h{padding:22px var(--pad) 0}
+.hero__h .lab{display:block}
+.hero__title{display:block;margin-top:8px;font-size:clamp(2.25rem,12.4vw,5.5rem)}
+.hero__title span{display:block}
+.hero__title span+span{color:var(--label)}
+.hero__lead{padding:12px var(--pad) 18px;font-size:1.0625rem;line-height:1.45;max-width:44ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.duo img{width:100%;aspect-ratio:5/4;object-fit:cover;background:var(--photo)}
+.paths{position:relative;margin:-36px var(--pad) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--blue);color:#fff;--focus:#fff}
+.route{display:grid;grid-template-rows:subgrid;grid-row:span 7;padding:14px 10px 12px;min-width:0}
+.route+.route{border-left:1px solid rgba(255,255,255,.28)}
+.route .lab{color:var(--on-blue)}
+.route__n{margin-top:3px;padding-bottom:10px;font-size:clamp(.875rem,4.5vw,1.5rem)}
+.facts{display:grid;grid-template-rows:subgrid;grid-row:span 4}
+.fact{border-top:1px solid rgba(255,255,255,.28);padding-block:7px 8px}
+.fact b{display:block;font-stretch:70%;font-weight:700;font-size:1.25rem;text-transform:uppercase;line-height:1.1}
+.fact span{display:block;margin-top:2px;font-size:.8125rem;line-height:1.3;color:var(--on-blue)}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:12px 16px;background:var(--cta);color:var(--cta-ink);font-weight:700;font-size:.9375rem;line-height:1.2;text-decoration:none;border-radius:2px}
+.btn::after{content:"\2192";font-weight:400;flex:none}
+.btn:hover{background:var(--cta-hover)}
+.paths .btn{align-self:end;margin-top:4px;padding-inline:12px;background:#fff;color:var(--navy)}
+.paths .btn:hover{background:#e4ebf3}
+.crew{display:grid;gap:10px;padding:20px var(--pad) 0}
+.crew__faces{display:flex;gap:4px}
+.crew__faces img{width:44px;height:44px;object-fit:cover;object-position:50% 14%;background:var(--photo)}
+.crew p{font-size:.9375rem;line-height:1.45;max-width:52ch}
+.crew a{font-weight:700;white-space:nowrap}
+
+/* sections */
+.sec{padding-block:40px;--sec:var(--bg)}
+.sec--tint{background:var(--bg2);--sec:var(--bg2)}
+.sec__head h2{margin-top:6px;font-size:clamp(2rem,10.4vw,3.25rem)}
+.lead{margin-top:10px;line-height:1.5;max-width:56ch}
+.sub{margin-top:26px;padding-bottom:7px;border-bottom:1px solid var(--rule)}
+.hint{margin-top:8px;font-size:.8125rem;line-height:1.4;color:var(--mute);max-width:62ch}
+.split{display:grid;grid-template-columns:minmax(0,1fr)}
+.side{display:contents}
+.split__body{order:2;margin-top:20px}
+.todo{order:3}
+
+/* physio: photos, treatments with therapist avatars, regions */
+.pair{display:grid;grid-template-columns:2fr 1fr;gap:1px}
+.pair img{width:100%;height:150px;object-fit:cover;background:var(--photo)}
+.svc>li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding-block:8px;border-bottom:1px solid var(--line)}
+.svc__c{font-stretch:70%;font-weight:700;font-size:1rem;color:var(--label);line-height:32px}
+.svc__m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;min-height:32px}
+.svc h4{flex:1 1 auto;font-size:.9375rem;font-weight:700;line-height:1.3}
+.svc__d{display:none;order:3;flex:1 0 100%;font-size:.875rem;line-height:1.4;color:var(--mute)}
+.avs{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;justify-content:flex-end}
+.av{position:relative;display:block;width:32px;height:32px;flex:none}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;background:var(--photo)}
+.av__n{position:absolute;left:50%;bottom:calc(100% + 6px);width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.av:hover .av__n,.av:focus-visible .av__n{width:auto;height:auto;overflow:visible;clip-path:none;transform:translateX(-50%);z-index:5;padding:3px 8px;background:var(--ink);color:var(--bg);font-size:.75rem;font-weight:600;line-height:1.4}
+.av:hover img,.av:focus-visible img{outline:2px solid var(--label);outline-offset:1px}
+.regs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}
+.regs>div{padding-block:10px;border-bottom:1px solid var(--line)}
+.regs dt{font-stretch:70%;font-weight:700;font-size:1.0625rem;text-transform:uppercase;line-height:1.15}
+.regs dd{margin:3px 0 0;font-size:.8125rem;line-height:1.4;color:var(--mute);hyphens:auto}
+.todo{margin-top:26px}
+.todo .sub{margin-top:0}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding-block:8px;border-bottom:1px solid var(--line);font-size:.875rem;line-height:1.4}
+.steps li::before{content:"0" counter(s);font-stretch:70%;font-weight:700;font-size:1rem;color:var(--label);line-height:1.3}
+.steps b{display:block;font-size:.9375rem;line-height:1.3}
+.steps span{color:var(--mute)}
+.todo .btn{width:100%;margin-top:16px}
+
+/* training: areas, week chart, programmes */
+.areas{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px 10px}
+.area{display:flex;flex-direction:column;gap:7px;min-width:0}
+.area img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--photo)}
+.area--tall{grid-row:1/span 2}
+.area--tall img{flex:1;aspect-ratio:auto;min-height:0;height:0}
+.area h4{font-stretch:70%;font-weight:700;font-size:1.125rem;text-transform:uppercase;line-height:1.1}
+.area p{margin-top:2px;font-size:.8125rem;line-height:1.4;color:var(--mute)}
+.week{margin-top:12px;--day:26px;--gap:10px}
+.week__axis{position:relative;height:18px;margin-left:calc(var(--day) + var(--gap));font-size:.6875rem;color:var(--mute)}
+.week__axis span{position:absolute;top:0;transform:translateX(-50%)}
+.week__axis span:first-child{transform:none}
+.week__axis span:last-child{transform:translateX(-100%)}
+.week__row{display:grid;grid-template-columns:var(--day) minmax(0,1fr);column-gap:var(--gap);align-items:start;padding-block:5px;border-top:1px solid var(--line)}
+.week__row:last-child{border-bottom:1px solid var(--line)}
+.week__day{font-stretch:70%;font-weight:700;font-size:1rem;text-transform:uppercase;line-height:24px}
+.week__lane{position:relative;min-width:0}
+.week__track{position:relative;height:24px;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:20% 100%;border-right:1px solid var(--line)}
+.week__bar{position:absolute;top:0;bottom:0;background:var(--blue);color:#fff;font-size:.6875rem;line-height:24px;padding-left:6px;white-space:nowrap}
+.week__bar--members{background:repeating-linear-gradient(135deg,var(--blue) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1px var(--blue);color:var(--ink)}
+.week__bar--members span{background:var(--sec);padding:2px 4px;margin-left:-3px}
+.week__note{position:absolute;top:0;font-size:.6875rem;line-height:24px;color:var(--mute);padding-left:8px;white-space:nowrap}
+.week__mark{position:absolute;top:-3px;bottom:0;width:1px;background:var(--ink)}
+.week__mark::before{content:"";position:absolute;top:0;left:-3px;width:7px;height:7px;background:var(--ink)}
+.week__course{position:relative;height:20px}
+.week__course .week__mark{top:0;bottom:4px}
+.week__course .week__mark::before{display:none}
+.week__course p{position:absolute;top:3px;font-size:.75rem;line-height:16px;white-space:nowrap;padding-inline:8px}
+.week__course p.is-left{transform:translateX(-100%)}
+.week__course time{font-weight:700}
+.week__legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:.75rem;color:var(--mute)}
+.week__legend span{display:inline-flex;align-items:center;gap:7px}
+.week__legend i{display:block;width:18px;height:10px;background:var(--blue)}
+.week__legend i.m{background:repeating-linear-gradient(135deg,var(--blue) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1px var(--blue)}
+.week__legend i.c{width:7px;height:7px;background:var(--ink)}
+.plist li{padding-block:10px;border-bottom:1px solid var(--line);font-size:.875rem;line-height:1.4}
+.plist h4{display:inline;margin-right:5px;font-size:.9375rem;font-weight:700}
+.plist p{display:inline;color:var(--mute)}
+
+/* practice photos */
+figure{margin:0;min-width:0}
+.px{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"a a" "b c" "d e";gap:14px 10px;margin-top:20px}
+.px figure{display:flex;flex-direction:column}
+.px img{width:100%;aspect-ratio:5/4;object-fit:cover;background:var(--photo)}
+.px figcaption{padding-top:6px;font-size:.8125rem;line-height:1.35;color:var(--mute)}
+.px-a{grid-area:a;margin-inline:calc(var(--pad) * -1);overflow:hidden}
+.px-a img{width:163%;max-width:none;align-self:center;aspect-ratio:3.26/1} /* the file has blue bands left and right: enlarged and centred, they fall outside */
+.px-a figcaption{padding-inline:var(--pad)}
+.px-b{grid-area:b}.px-c{grid-area:c}.px-d{grid-area:d}.px-e{grid-area:e}
+
+/* team: two labelled groups, owner larger, one profile panel */
+.team{display:grid;gap:20px;margin-top:22px}
+.grp+.grp{margin-top:20px}
+.grp__l{padding-bottom:7px;border-bottom:1px solid var(--rule)}
+.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 6px;margin-top:10px}
+.people li{display:flex;flex-direction:column;min-width:0}
+.people img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;background:var(--photo)}
+.pp{display:flex;flex-direction:column;flex:1;width:100%;min-width:0;text-align:left;--focus:var(--label)}
+.pp__c{display:block;padding-top:4px;border-top:4px solid transparent}
+.pp__n{display:block;font-size:.75rem;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+.pp__r{display:block;font-size:.6875rem;line-height:1.25;color:var(--mute);hyphens:auto;overflow-wrap:anywhere}
+.pp[aria-pressed="true"] .pp__c{border-top-color:var(--label)}
+.pp[aria-pressed="true"] .pp__n{color:var(--label)}
+.pp:hover .pp__n{text-decoration:underline;text-underline-offset:3px}
+.owner{grid-column:span 2;grid-row:span 2}
+.owner img{flex:1 1 0;height:0;min-height:0;aspect-ratio:auto}
+.owner .pp__n{font-stretch:70%;font-weight:800;font-size:1.375rem;text-transform:uppercase;line-height:1}
+.owner .pp__r{margin-top:2px;font-size:.75rem}
+.profile{padding:16px;background:var(--card);scroll-margin:12px 0 72px}
+.profile[data-rest]{display:none} /* phone: closed until a portrait is chosen */
+.pf__top{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:end}
+.pf__top img{width:60px;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;background:var(--photo)}
+.pf h3{margin-top:4px;font-size:1.875rem}
+.pf__role{margin-top:4px;font-size:.875rem;line-height:1.35;color:var(--mute)}
+.pf .sub{margin-top:14px}
+.pf__list li{padding-block:8px;border-bottom:1px solid var(--line);font-size:.8125rem;line-height:1.4}
+.pf__list strong{display:block;font-size:.9375rem;font-weight:700;line-height:1.3}
+.pf__list i{margin-left:4px;font-style:normal;font-stretch:70%;font-weight:700;color:var(--label)}
+.pf__list li>span{color:var(--mute)}
+.pf__course{padding-top:10px;font-size:.875rem;line-height:1.4}
+.pf__course b{font-weight:700}
+
+/* contact */
+.contact{display:grid;gap:22px}
+.contact__photo{display:none}
+.contact__form{padding:16px;background:var(--bg2);border:1px solid var(--line)}
+.contact__form textarea{min-height:0;height:76px}
+.cf{--cf-ink:var(--ink);--cf-muted:var(--mute);--cf-line:var(--field-line);--cf-field:var(--field);--cf-accent:var(--cta);--cf-on-accent:var(--cta-ink);--cf-radius:2px;--cf-error:var(--error);--cf-success-bg:var(--card);--cf-success-ink:var(--ink)}
+
+/* footer: always navy, in both themes */
+.foot{background:var(--foot);color:#fff;padding-top:36px;--ink:#fff;--mute:#93a7bd;--label:#bcd0e4;--line:rgba(188,208,228,.2);--rule:rgba(188,208,228,.5);--focus:#fff}
+.foot__grid{display:grid;gap:26px}
+.foot .brand{min-height:0}
+.foot__sub{margin-top:8px;font-size:.875rem;color:var(--mute)}
+.foot address{font-style:normal;margin-top:14px;font-size:.9375rem;line-height:1.5}
+.more{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:.9375rem}
+.more::after{content:"\2192";font-weight:400}
+.foot h3{padding-bottom:7px;border-bottom:1px solid var(--rule)}
+.reach a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.9375rem}
+.reach a span:first-child{font-weight:400;font-size:.875rem;color:var(--mute);white-space:nowrap}
+.reach a span:last-child{text-align:right;overflow-wrap:anywhere}
+.reach a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+.reach p{display:flex;justify-content:space-between;gap:12px;padding-block:9px;font-size:.875rem;color:var(--mute)}
+.hours{width:100%;font-size:.875rem}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours th{text-align:left;font-weight:600;padding:9px 12px 9px 0;white-space:nowrap;vertical-align:top}
+.hours td{text-align:right;padding:9px 0}
+.hours small{margin-left:6px;font-size:.75rem;color:var(--mute)}
+.foot .status{display:block;padding-block:10px 2px}
+.note{margin-top:8px;font-size:.8125rem;line-height:1.4;color:var(--mute)}
+.faq>div{padding-block:8px;border-bottom:1px solid var(--line);font-size:.875rem;line-height:1.4}
+.faq dt{display:inline;margin-right:6px;font-weight:600}
+.faq dd{display:inline;margin:0;color:var(--mute)}
+.foot__legal{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:26px;padding-top:4px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--mute)}
+.foot__legal a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+.foot__legal>span{flex:1 0 100%;padding-block:8px 10px}
+.pv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:14px 18px;border-top:1px solid var(--line)}
+.pv__links{display:flex;gap:0 20px;font-size:.8125rem}
+.pv__links a{display:inline-flex;align-items:center;min-height:44px}
+.pv .lab{margin-right:auto}
+.pv__g{display:flex;align-items:center;gap:10px;font-size:.8125rem;color:var(--mute)}
+.pv__g>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px}
+.seg button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 13px;font-size:.8125rem;font-weight:600;color:#fff;--logo-accent:currentColor}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button:hover{background:rgba(188,208,228,.14)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.seg button:focus-visible{outline-offset:2px;position:relative}
+.seg .logo{height:18px}
+
+/* bottom bar, phones only */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 58px;background:var(--blue);padding-bottom:env(safe-area-inset-bottom);border-top:1px solid rgba(255,255,255,.3);--focus:#fff}
+.dock a{display:flex;align-items:center;justify-content:center;min-height:56px;color:#fff;text-decoration:none;font-stretch:112%;font-weight:700;font-size:clamp(.6875rem,3.4vw,.8125rem);letter-spacing:.06em;text-transform:uppercase}
+.dock a+a{border-left:1px solid rgba(255,255,255,.3)}
+.dock a.is-active{box-shadow:inset 0 -3px 0 #fff}
+.dock a:focus-visible{outline-offset:-4px}
+.dock__tel{background:var(--navy)}
+
+@media (min-width:600px){
+  .svc__d{display:block}
+  .av{width:30px;height:30px}
+  .pair img{height:260px}
+  .duo img{aspect-ratio:2/1}
+  .px-a{margin-inline:0}
+  .px-a figcaption{padding-inline:0}
+  .people{gap:14px 10px}
+  .pp__n{font-size:.875rem}
+  .pp__r{font-size:.75rem}
+  .contact__form{padding:24px}
+  .pv__g>span{position:static;width:auto;height:auto;clip-path:none}
+  .foot__grid{grid-template-columns:1fr 1fr;gap:36px 40px}
+}
+@media (min-width:900px){
+  :root{--pad:40px}
+  html{scroll-padding-top:92px}
+  body{padding-bottom:0}
+  .dock{display:none}
+  .top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+  .top__in{flex-wrap:nowrap;gap:22px;min-height:68px;padding-top:0}
+  .nav{display:flex;gap:18px;margin:0 auto 0 14px;font-size:.875rem;font-weight:500}
+  .nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+  .nav a:hover{text-decoration:underline}
+  .top__meta{order:1;flex:0 1 auto;border:0;padding:0}
+  .place,.top .status{display:none}
+  .tel{order:2;min-height:44px;padding-inline:14px;box-shadow:inset 0 0 0 1px var(--rule);border-radius:2px}
+  .tel:hover{background:var(--bg2)}
+
+  .hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h lead" "h crew" "duo duo" "paths paths";grid-template-rows:1fr auto auto auto;column-gap:48px;max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+  .hero__h{grid-area:h;padding:52px 0 40px}
+  .hero__title{margin-top:12px;font-size:clamp(3.5rem,7vw,5.5rem)}
+  .hero__lead{grid-area:lead;align-self:end;padding:52px 0 0;font-size:1.1875rem}
+  .crew{grid-area:crew;padding:22px 0 40px}
+  .duo{grid-area:duo}
+  .duo img{aspect-ratio:auto;height:clamp(230px,23vw,300px)}
+  .paths{grid-area:paths;margin:-56px 24px 0}
+  /* rows shared by both routes: label, name, two rows of facts, button */
+  .route{grid-row:span 5;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:22px 24px 22px}
+  .route .lab{grid-area:1/1/2/3}
+  .route__n{grid-area:2/1/3/3;margin-top:4px;padding-bottom:16px;font-size:clamp(1.5rem,2.9vw,2rem)}
+  .facts{grid-area:3/1/5/3;grid-template-columns:1fr 1fr;column-gap:20px}
+  .paths .btn{grid-area:5/1/6/3;align-self:start;justify-self:start;margin:14px 0 0;padding-inline:16px;min-width:260px}
+  .fact{padding-block:10px 12px}
+  .fact b{font-size:1.375rem}
+  .fact span{font-size:.875rem}
+
+  .sec{padding-block:104px}
+  .sec__head h2{font-size:clamp(2rem,4.05vw,3.25rem)}
+  .lead{font-size:1.125rem;margin-top:16px}
+  .pf__top{grid-template-columns:112px minmax(0,1fr);gap:20px}
+  .pf__top img{width:112px}
+  .sub{margin-top:44px}
+  .split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:start}
+  .side{display:block;position:sticky;top:100px}
+  .split__body{margin-top:0}
+  .split__body>:first-child{margin-top:0}
+  .todo{margin-top:40px}
+  .todo .btn{width:auto;min-width:280px}
+  .pair img{height:300px}
+  .svc>li{grid-template-columns:56px minmax(0,1fr);gap:16px;padding-block:12px}
+  .svc__c{font-size:1.125rem}
+  .svc h4{font-size:1rem}
+  .regs{column-gap:32px}
+  .regs dt{font-size:1.1875rem}
+  .regs dd{font-size:.875rem}
+  .steps li{grid-template-columns:56px minmax(0,1fr);gap:16px;padding-block:12px}
+  .todo .btn{margin-top:18px}
+  .steps li::before{font-size:1.125rem}
+  .areas{gap:20px 16px}
+  .area h4{font-size:1.375rem}
+  .area p{font-size:.9375rem}
+  .week{--day:40px;--gap:16px}
+  .week__row{padding-block:8px}
+  .week__track,.week__bar,.week__note,.week__day{height:30px;line-height:30px}
+  .week__bar,.week__note,.week__axis{font-size:.8125rem}
+  .week__legend{font-size:.8125rem}
+  .week__course{height:24px}
+  .week__course p{font-size:.875rem}
+  .plist li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;padding-block:12px}
+  .plist h4,.plist p{display:block;margin:0}
+
+  .px{grid-template-columns:minmax(0,15fr) repeat(3,minmax(0,7fr));grid-template-areas:"b a a a" "b c d e";gap:20px 14px;margin-top:40px}
+  .px-a img{aspect-ratio:auto;height:clamp(300px,32vw,410px)}
+  .px img{aspect-ratio:4/5}
+  .px-b img{flex:1 1 0;height:0;min-height:0;aspect-ratio:auto}
+
+  .team{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start;margin-top:40px}
+  .grp+.grp{margin-top:36px}
+  .owner .pp__n{font-size:1.75rem}
+  .owner .pp__r{font-size:.875rem}
+  .profile,.profile[data-rest]{display:block}
+  .profile{position:sticky;top:100px;padding:28px}
+  .pf h3{font-size:2.5rem}
+  .pf .sub{margin-top:24px}
+  .pf__list li{padding-block:10px;font-size:.875rem}
+
+  .contact{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+  .contact__photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 70%;margin-top:32px}
+  .contact__form{padding:32px}
+
+  .foot{padding-top:72px}
+  .foot__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+  .reach a{display:block;min-height:0;padding-block:8px 9px}
+  .reach a span{display:block}
+  .reach a span:last-child{text-align:left}
+  .pv{gap:10px 28px}
+  .pv .lab{margin-right:0}
+  .pv__links{order:9;margin-left:auto}
+  .faq dt,.faq dd{display:block}
+  .foot__legal{margin-top:56px}
+  .foot__legal>span{flex:0 1 auto;margin-left:auto;padding:0}
+}
+@media (min-width:1180px){
+  .top .status{display:block}
+  .nav{gap:24px;margin-left:24px;font-size:.9375rem}
+  .route{grid-row:span 4;padding-bottom:8px}
+  .route .lab{grid-area:1/1/2/2}
+  .route__n{grid-area:2/1/3/2;font-size:1.625rem}
+  .paths .btn{grid-area:1/2/3/3;margin:0;min-width:0}
+}
+</style>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem('mah-theme'),l=localStorage.getItem('mah-logo');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(/^(gelenk|falte|person|kurve)$/.test(l))d.setAttribute('data-logo',l)}catch(e){}})()</script>
+</head>
+<body data-restore-path>
+<header class="top" id="top">
+  <div class="top__in wrap">
+    <a class="brand" href="#top" aria-label="Mahmoutes Physiotherapie &amp; Trainingstherapie"><svg class="mk mk-gelenk logo logo-gelenk" viewBox="32 36 176 168" width="176" height="168" fill="currentColor" role="img" aria-label="Mahmoutes Logo"><defs><mask id="lg-gelenk-cut-1"><rect width="240" height="240" fill="#fff" stroke="none"/><circle cx="120" cy="150" r="23" fill="#000" stroke="none"/></mask></defs><polygon mask="url(#lg-gelenk-cut-1)" points="32,204 32,36 64,36 120,120 176,36 208,36 208,204 180,204 180,84 120,174 60,84 60,204"/><circle class="lg-accent" cx="120" cy="150" r="15"/></svg><svg class="mk mk-falte logo logo-falte" viewBox="32 36 176 168" width="176" height="168" fill="currentColor" role="img" aria-label="Mahmoutes Logo"><defs><mask id="lg-falte-cut-2"><rect width="240" height="240" fill="#fff" stroke="none"/><polygon points="24,30 64,90 64,115.2 24,55.2" fill="#000" stroke="none"/><polygon points="216,30 176,90 176,115.2 216,55.2" fill="#000" stroke="none"/></mask></defs><polygon mask="url(#lg-falte-cut-2)" points="32,204 32,36 64,36 120,120 176,36 208,36 208,204 180,204 180,84 120,174 60,84 60,204"/></svg><svg class="mk mk-person logo logo-person" viewBox="32 41 176 175" width="176" height="175" fill="currentColor" role="img" aria-label="Mahmoutes Logo"><g fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M44 204v-66a38 38 0 0 1 76 0a38 38 0 0 1 76 0v66"/><path class="lg-accent-stroke" d="M120 138v66"/></g><circle class="lg-accent" cx="120" cy="60" r="19"/></svg><svg class="mk mk-kurve logo logo-kurve" viewBox="32 58 184 158" width="184" height="158" fill="currentColor" role="img" aria-label="Mahmoutes Logo"><g fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M44 204v-96a38 38 0 0 1 76 0v60"/><path d="M120 168v-60a38 38 0 0 1 76 0v30"/></g><circle class="lg-accent" cx="196" cy="188" r="19"/></svg><span class="brand__n" data-c="site.name">Mahmoutes</span></a>
+    <nav class="nav" aria-label="Seite">
+      <a href="#physio"><span data-c="paths.physio.label">Physiotherapie</span></a><a href="#training"><span data-c="paths.training.label">Trainingstherapie</span></a><a href="#praxis"><span data-c="final.nav.praxis">Praxis</span></a><a href="#team"><span data-c="labels.team">Team</span></a><a href="#kontakt"><span data-c="contact.title">Kontakt</span></a>
+    </nav>
+    <a class="tel" href="tel:+4994146292050" data-track="cta_click" data-target="call" data-pos="header"><span data-c="site.phone">0941 46292050</span></a>
+    <div class="top__meta"><span class="status" data-open-status></span><span class="place" data-c="b.place">CANDIS Ärztehaus I, 1. OG</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="wege">
+    <h1 class="hero__h"><span class="lab" data-c="final.hero.kicker">Physiotherapie &amp; Trainingstherapie in Regensburg</span> <span class="hero__title h"><span data-c="final.hero.titleA">Gesund werden.</span> <span data-c="final.hero.titleB">Gesund bleiben.</span></span></h1>
+    <p class="hero__lead" data-c="final.hero.text">Behandlung auf ärztliche Verordnung und betreutes Training unter einem Dach, im CANDIS Ärztehaus I.</p>
+    <div class="duo">
+      <img src="./assets/img/physio-behandlung.webp" alt="Physiotherapeut behandelt einen Oberschenkel" width="1000" height="1500" fetchpriority="high" style="object-position:50% 36%">
+      <img src="./assets/img/training-kreuzheben.webp" alt="Training mit der Langhantel auf der Trainingsfläche" width="1000" height="1498" fetchpriority="high" style="object-position:50% 16%">
+    </div>
+    <div class="paths">
+      <article class="route">
+        <p class="lab" data-c="paths.physio.goal">Gesund werden</p>
+        <h2 class="route__n h" data-c="paths.physio.label">Physiotherapie</h2>
+        <ul class="facts"><li class="fact"><b data-c="paths.physio.facts.0.value">Kurzfristig</b><span data-c="paths.physio.facts.0.label">Termine meist innerhalb weniger Tage</span></li><li class="fact"><b data-c="paths.physio.facts.1.value">12</b><span data-c="paths.physio.facts.1.label">Physiotherapeut:innen</span></li><li class="fact"><b data-c="paths.physio.facts.2.value">8</b><span data-c="paths.physio.facts.2.label">Behandlungsräume</span></li><li class="fact"><b data-c="paths.physio.facts.3.value">Alle Kassen</b><span data-c="paths.physio.facts.3.label">gesetzlich, privat und BG</span></li></ul>
+        <a class="btn" href="#kontakt" data-set-path="physio" data-track="cta_click" data-target="form" data-pos="hero"><span data-c="paths.physio.cta">Termin anfragen</span></a>
+      </article>
+      <article class="route">
+        <p class="lab" data-c="paths.training.goal">Gesund bleiben</p>
+        <h2 class="route__n h" data-c="paths.training.label">Trainingstherapie</h2>
+        <ul class="facts"><li class="fact"><b data-c="paths.training.facts.0.value">150 m²</b><span data-c="paths.training.facts.0.label">Trainingsfläche mit Technogym-Geräten</span></li><li class="fact"><b data-c="paths.training.facts.1.value">Ab 7 Uhr</b><span data-c="paths.training.facts.1.label">montags bis 22 Uhr geöffnet</span></li><li class="fact"><b data-c="paths.training.facts.2.value">Betreut</b><span data-c="paths.training.facts.2.label">durch Physiotherapeut:innen</span></li><li class="fact"><b data-c="paths.training.facts.3.value">Kostenlos</b><span data-c="paths.training.facts.3.label">Probetraining, unverbindlich</span></li></ul>
+        <a class="btn" href="#kontakt" data-set-path="training" data-track="cta_click" data-target="form" data-pos="hero"><span data-c="paths.training.cta">Probetraining vereinbaren</span></a>
+      </article>
+    </div>
+    <div class="crew">
+      <div class="crew__faces"><img src="./assets/img/team/janni.webp" alt="" loading="lazy" decoding="async" width="44" height="44"><img src="./assets/img/team/isabell.webp" alt="" loading="lazy" decoding="async" width="44" height="44"><img src="./assets/img/team/veronika.webp" alt="" loading="lazy" decoding="async" width="44" height="44"><img src="./assets/img/team/julian.webp" alt="" loading="lazy" decoding="async" width="44" height="44"><img src="./assets/img/team/maike.webp" alt="" loading="lazy" decoding="async" width="44" height="44"><img src="./assets/img/team/helena.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></div>
+      <p><span data-c="final.hero.team">Zwölf Physiotherapeutinnen und Physiotherapeuten begleiten Sie von der ersten Behandlung bis zum eigenständigen Training.</span> <a href="#team"><span data-c="final.hero.teamLink">Team kennenlernen</span> →</a></p>
+    </div>
+  </section>
+
+  <section class="sec" id="physio">
+    <div class="wrap split">
+      <div class="side">
+        <header class="sec__head">
+          <p class="lab" data-c="paths.physio.goal">Gesund werden</p>
+          <h2 class="h" data-c="paths.physio.label">Physiotherapie</h2>
+          <p class="lead" data-c="paths.physio.teaser">Wir behandeln Sie auf ärztliche Verordnung in acht Behandlungsräumen, bei Bedarf auch zu Hause.</p>
+        </header>
+        <div class="todo">
+        <h3 class="lab sub" data-c="a.stepsPhysio">Ihr Weg zum Termin</h3>
+        <ol class="steps"><li><div><b data-c="paths.physio.steps.0.title">Anfragen</b><span data-c="paths.physio.steps.0.text">Per Formular, Telefon oder WhatsApp. Nennen Sie uns kurz, was verordnet wurde.</span></div></li><li><div><b data-c="paths.physio.steps.1.title">Termin erhalten</b><span data-c="paths.physio.steps.1.text">Wir melden uns mit einem Termin bei einer Therapeutin oder einem Therapeuten mit passender Qualifikation.</span></div></li><li><div><b data-c="paths.physio.steps.2.title">Erster Termin</b><span data-c="paths.physio.steps.2.text">Bitte bringen Sie Ihre Verordnung und ein Handtuch mit und planen Sie etwas mehr Zeit ein.</span></div></li></ol>
+        <a class="btn" href="#kontakt" data-set-path="physio" data-track="cta_click" data-target="form" data-pos="physio"><span data-c="paths.physio.cta">Termin anfragen</span></a>
+      </div>
+      </div>
+      <div class="split__body">
+        <div class="pair"><img src="./assets/img/physio-liege.webp" alt="Therapieliege mit Lagerungsrolle in einem Behandlungsraum" loading="lazy" decoding="async" style="object-position:50% 62%"><img src="./assets/img/physio-bilder.webp" alt="Anatomische Zeichnungen an der blauen Wand eines Behandlungsraums" loading="lazy" decoding="async" style="object-position:30% 50%"></div>
+        <h3 class="lab sub" data-c="labels.services">Leistungen</h3>
+        <p class="hint" data-c="final.physio.servicesHint">Die Kürzel entsprechen den Angaben auf Ihrer Verordnung. Die Porträts zeigen, wer die Leistung bei uns anbietet.</p>
+        <ul class="svc"><li>
+          <span class="svc__c" data-c="paths.physio.services.0.short">KG</span>
+          <div class="svc__m"><h4 data-c="paths.physio.services.0.name">Krankengymnastik</h4><div class="avs"><a class="av" href="#team" data-person="isabell"><img src="./assets/img/team/isabell.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.1.name">Isabell</span></a><a class="av" href="#team" data-person="veronika"><img src="./assets/img/team/veronika.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.2.name">Veronika</span></a><a class="av" href="#team" data-person="maike"><img src="./assets/img/team/maike.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.4.name">Maike</span></a><a class="av" href="#team" data-person="marco"><img src="./assets/img/team/marco.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.6.name">Marco</span></a><a class="av" href="#team" data-person="marlene"><img src="./assets/img/team/marlene.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.9.name">Marlene</span></a><a class="av" href="#team" data-person="teresa"><img src="./assets/img/team/teresa.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.10.name">Teresa</span></a><a class="av" href="#team" data-person="sabine"><img src="./assets/img/team/sabine.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.11.name">Sabine</span></a></div><p class="svc__d" data-c="paths.physio.services.0.text">Aktive und passive Übungen zur Verbesserung von Beweglichkeit, Kraft und Funktion.</p></div>
+        </li><li>
+          <span class="svc__c" data-c="paths.physio.services.1.short">MT</span>
+          <div class="svc__m"><h4 data-c="paths.physio.services.1.name">Manuelle Therapie</h4><div class="avs"><a class="av" href="#team" data-person="janni"><img src="./assets/img/team/janni.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.0.name">Ioannes</span></a><a class="av" href="#team" data-person="isabell"><img src="./assets/img/team/isabell.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.1.name">Isabell</span></a><a class="av" href="#team" data-person="julian"><img src="./assets/img/team/julian.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.3.name">Julian</span></a><a class="av" href="#team" data-person="helena"><img src="./assets/img/team/helena.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.5.name">Helena</span></a><a class="av" href="#team" data-person="marlene"><img src="./assets/img/team/marlene.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.9.name">Marlene</span></a><a class="av" href="#team" data-person="sabine"><img src="./assets/img/team/sabine.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.11.name">Sabine</span></a></div><p class="svc__d" data-c="paths.physio.services.1.text">Gezielte Handgriffe und Mobilisation bei Funktionsstörungen von Gelenken, Muskeln und Nerven.</p></div>
+        </li><li>
+          <span class="svc__c" data-c="paths.physio.services.2.short">KGG</span>
+          <div class="svc__m"><h4 data-c="paths.physio.services.2.name">Krankengymnastik am Gerät</h4><div class="avs"><a class="av" href="#team" data-person="janni"><img src="./assets/img/team/janni.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.0.name">Ioannes</span></a><a class="av" href="#team" data-person="julian"><img src="./assets/img/team/julian.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.3.name">Julian</span></a><a class="av" href="#team" data-person="marco"><img src="./assets/img/team/marco.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.6.name">Marco</span></a><a class="av" href="#team" data-person="lukas"><img src="./assets/img/team/lukas.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.7.name">Lukas</span></a></div><p class="svc__d" data-c="paths.physio.services.2.text">Training an medizinischen Geräten, etwa nach Operationen, Brüchen oder Gelenkverletzungen.</p></div>
+        </li><li>
+          <span class="svc__c" data-c="paths.physio.services.3.short">MLD</span>
+          <div class="svc__m"><h4 data-c="paths.physio.services.3.name">Manuelle Lymphdrainage</h4><div class="avs"><a class="av" href="#team" data-person="veronika"><img src="./assets/img/team/veronika.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.2.name">Veronika</span></a><a class="av" href="#team" data-person="samia"><img src="./assets/img/team/samia.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.8.name">Samia</span></a></div><p class="svc__d" data-c="paths.physio.services.3.text">Entstauende Behandlung bei Schwellungen, zum Beispiel nach Operationen oder in der Krebsnachsorge.</p></div>
+        </li><li>
+          <span class="svc__c" data-c="paths.physio.services.4.short">KMT</span>
+          <div class="svc__m"><h4 data-c="paths.physio.services.4.name">Klassische Massagetherapie</h4><div class="avs"><a class="av" href="#team" data-person="helena"><img src="./assets/img/team/helena.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.5.name">Helena</span></a><a class="av" href="#team" data-person="samia"><img src="./assets/img/team/samia.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.8.name">Samia</span></a></div><p class="svc__d" data-c="paths.physio.services.4.text">Löst Verspannungen und fördert die Durchblutung, etwa bei haltungsbedingten Beschwerden.</p></div>
+        </li><li>
+          <span class="svc__c" data-c="paths.physio.services.5.short">W/K</span>
+          <div class="svc__m"><h4 data-c="paths.physio.services.5.name">Wärme- und Kälteanwendung</h4><div class="avs"><a class="av" href="#team" data-person="samia"><img src="./assets/img/team/samia.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.8.name">Samia</span></a></div><p class="svc__d" data-c="paths.physio.services.5.text">Fango, Moor oder Kälte zur Schmerzlinderung und Entzündungshemmung.</p></div>
+        </li><li>
+          <span class="svc__c" data-c="paths.physio.services.6.short">KG-AT</span>
+          <div class="svc__m"><h4 data-c="paths.physio.services.6.name">Atemtherapie</h4><div class="avs"><a class="av" href="#team" data-person="maike"><img src="./assets/img/team/maike.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.4.name">Maike</span></a><a class="av" href="#team" data-person="teresa"><img src="./assets/img/team/teresa.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.10.name">Teresa</span></a></div><p class="svc__d" data-c="paths.physio.services.6.text">Kräftigt die Atemmuskulatur, etwa bei Asthma, COPD oder Mukoviszidose.</p></div>
+        </li><li>
+          <span class="svc__c" data-c="paths.physio.services.7.short">BG</span>
+          <div class="svc__m"><h4 data-c="paths.physio.services.7.name">Behandlung nach Arbeitsunfällen</h4><div class="avs"><a class="av" href="#team" data-person="marco"><img src="./assets/img/team/marco.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.6.name">Marco</span></a></div><p class="svc__d" data-c="paths.physio.services.7.text">Physiotherapie auf Verordnung des Durchgangsarztes, Kostenträger ist die Berufsgenossenschaft.</p></div>
+        </li><li>
+          <span class="svc__c" data-c="paths.physio.services.8.short">HB</span>
+          <div class="svc__m"><h4 data-c="paths.physio.services.8.name">Hausbesuche</h4><div class="avs"><a class="av" href="#team" data-person="sabine"><img src="./assets/img/team/sabine.webp" alt="" loading="lazy" decoding="async" width="32" height="32"><span class="av__n" data-c="team.11.name">Sabine</span></a></div><p class="svc__d" data-c="paths.physio.services.8.text">Behandlung bei Ihnen zu Hause, wenn Sie die Praxis nicht erreichen können.</p></div>
+        </li></ul>
+        <h3 class="lab sub" data-c="final.physio.regionsTitle">Typische Beschwerden, die wir behandeln</h3>
+        <dl class="regs"><div><dt data-c="regions.0.label">Kopf &amp; Nacken</dt><dd data-c="regions.0.text">Verspannungen, Kopfschmerzen, Schleudertrauma</dd></div><div><dt data-c="regions.1.label">Schulter</dt><dd data-c="regions.1.text">Impingement, Rotatorenmanschette, Nachbehandlung</dd></div><div><dt data-c="regions.2.label">Brust &amp; Atmung</dt><dd data-c="regions.2.text">Asthma, COPD, Atemnot</dd></div><div><dt data-c="regions.3.label">Rücken</dt><dd data-c="regions.3.text">Bandscheibe, Lumbago, Haltungsbeschwerden</dd></div><div><dt data-c="regions.4.label">Ellbogen &amp; Hand</dt><dd data-c="regions.4.text">Tennisellenbogen, Karpaltunnel, Frakturen</dd></div><div><dt data-c="regions.5.label">Hüfte</dt><dd data-c="regions.5.text">Arthrose, Gelenkersatz, Leistenbeschwerden</dd></div><div><dt data-c="regions.6.label">Knie</dt><dd data-c="regions.6.text">Kreuzband, Meniskus, Arthrose</dd></div><div><dt data-c="regions.7.label">Fuß &amp; Sprunggelenk</dt><dd data-c="regions.7.text">Bandverletzungen, Achillessehne, Schwellungen</dd></div></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" id="training">
+    <div class="wrap split">
+      <div class="side">
+        <header class="sec__head">
+          <p class="lab" data-c="paths.training.goal">Gesund bleiben</p>
+          <h2 class="h" data-c="paths.training.label">Trainingstherapie</h2>
+          <p class="lead" data-c="paths.training.teaser">Training auf 150 m², betreut von Physiotherapeutinnen und Physiotherapeuten. Für Reha, Prävention und sportliche Ziele.</p>
+        </header>
+        <div class="todo">
+        <h3 class="lab sub" data-c="a.stepsTraining">Ihr Einstieg</h3>
+        <ol class="steps"><li><div><b data-c="paths.training.steps.0.title">Probetraining vereinbaren</b><span data-c="paths.training.steps.0.text">Kostenlos und unverbindlich. Nennen Sie uns einen Wunschtermin.</span></div></li><li><div><b data-c="paths.training.steps.1.title">Einweisung</b><span data-c="paths.training.steps.1.text">Wir zeigen Ihnen die Trainingsfläche, besprechen Ihre Ziele und erfassen Ihren Ausgangsstand.</span></div></li><li><div><b data-c="paths.training.steps.2.title">Trainingsplan</b><span data-c="paths.training.steps.2.text">Sie trainieren nach Ihrem persönlichen Plan in der Technogym App. Regelmäßige Re-Checks passen ihn an.</span></div></li></ol>
+        <a class="btn" href="#kontakt" data-set-path="training" data-track="cta_click" data-target="form" data-pos="training"><span data-c="paths.training.cta">Probetraining vereinbaren</span></a>
+      </div>
+      </div>
+      <div class="split__body">
+        <h3 class="sr-only">Drei Trainingsbereiche</h3>
+        <div class="areas">
+          <figure class="area area--tall"><img src="./assets/img/training-scheibe.webp" alt="Freies Training" loading="lazy" decoding="async" style="object-position:50% 45%"><figcaption><h4 data-c="paths.training.areas.1.name">Freies Training</h4><p data-c="paths.training.areas.1.text">Langhantel, Kabelzug und Freifläche für funktionelles Training.</p></figcaption></figure>
+          <figure class="area"><img src="./assets/img/training-zirkel.webp" alt="Zirkel" loading="lazy" decoding="async" style="object-position:50% 60%"><figcaption><h4 data-c="paths.training.areas.0.name">Zirkel</h4><p data-c="paths.training.areas.0.text">Kraft- und Ausdauerzirkel von Technogym. Die Geräte stellen sich auf Ihre gespeicherten Werte ein.</p></figcaption></figure>
+          <figure class="area"><img src="./assets/img/training-betreuung.webp" alt="Kurse" loading="lazy" decoding="async" style="object-position:50% 40%"><figcaption><h4 data-c="paths.training.areas.2.name">Kurse</h4><p data-c="paths.training.areas.2.text">Drei Kurse pro Woche, auch für Nichtmitglieder. Anmeldung über die Technogym App.</p></figcaption></figure>
+        </div>
+        <h3 class="lab sub" data-c="b.weekTitle">Öffnungszeiten und Kurse</h3>
+        <div class="week">
+          <div class="week__axis" aria-hidden="true"><span style="left:0%">07</span><span style="left:20%">10</span><span style="left:40%">13</span><span style="left:60%">16</span><span style="left:80%">19</span><span style="left:100%">22</span></div>
+          <ol><li class="week__row">
+          <span class="week__day">Mo</span>
+          <div class="week__lane">
+            <div class="week__track">
+              <span class="week__bar" style="left:0%;width:100%"><span data-c="site.hours.0.time">07:00 – 22:00</span></span>
+              
+              
+            </div>
+            
+          </div>
+        </li><li class="week__row">
+          <span class="week__day">Di</span>
+          <div class="week__lane">
+            <div class="week__track">
+              <span class="week__bar" style="left:0%;width:86.67%"><span data-c="site.hours.1.time">07:00 – 20:00</span></span>
+              
+              <i class="week__mark" style="left:86.67%"></i>
+            </div>
+            <div class="week__course"><i class="week__mark" style="left:86.67%"></i><p class="is-left" style="left:86.67%"><time data-c="paths.training.courses.0.time">20:00</time> <span data-c="paths.training.courses.0.name">Core &amp; Mobility</span>, mit <span data-c="paths.training.courses.0.trainer">Janni</span></p></div>
+          </div>
+        </li><li class="week__row">
+          <span class="week__day">Mi</span>
+          <div class="week__lane">
+            <div class="week__track">
+              <span class="week__bar" style="left:0%;width:86.67%"><span data-c="site.hours.1.time">07:00 – 20:00</span></span>
+              
+              
+            </div>
+            
+          </div>
+        </li><li class="week__row">
+          <span class="week__day">Do</span>
+          <div class="week__lane">
+            <div class="week__track">
+              <span class="week__bar" style="left:0%;width:86.67%"><span data-c="site.hours.1.time">07:00 – 20:00</span></span>
+              
+              <i class="week__mark" style="left:86.67%"></i>
+            </div>
+            <div class="week__course"><i class="week__mark" style="left:86.67%"></i><p class="is-left" style="left:86.67%"><time data-c="paths.training.courses.1.time">20:00</time> <span data-c="paths.training.courses.1.name">Kraft-Ausdauer HIIT</span>, mit <span data-c="paths.training.courses.1.trainer">Lukas</span></p></div>
+          </div>
+        </li><li class="week__row">
+          <span class="week__day">Fr</span>
+          <div class="week__lane">
+            <div class="week__track">
+              <span class="week__bar" style="left:0%;width:66.67%"><span data-c="site.hours.2.time">07:00 – 17:00</span></span>
+              
+              <i class="week__mark" style="left:66.67%"></i>
+            </div>
+            <div class="week__course"><i class="week__mark" style="left:66.67%"></i><p class="is-left" style="left:66.67%"><time data-c="paths.training.courses.2.time">17:00</time> <span data-c="paths.training.courses.2.name">Yoga</span>, mit <span data-c="paths.training.courses.2.trainer">Teresa</span></p></div>
+          </div>
+        </li><li class="week__row">
+          <span class="week__day">Sa</span>
+          <div class="week__lane">
+            <div class="week__track">
+              <span class="week__bar week__bar--members" style="left:13.33%;width:33.33%"><span data-c="site.hours.3.time">09:00 – 14:00</span></span>
+              <span class="week__note" style="left:46.67%" data-c="site.hours.3.note">nur Mitglieder</span>
+              
+            </div>
+            
+          </div>
+        </li></ol>
+          <p class="week__legend"><span><i></i><span data-c="b.legendOpen">Geöffnet</span></span><span><i class="m"></i>nur Mitglieder</span><span><i class="c"></i><span data-c="b.legendCourse">Kursbeginn</span></span></p>
+          <p class="hint" data-c="labels.coursesNote">Die Kurse finden außerhalb der regulären Öffnungszeiten statt. Anmeldung über die Technogym App.</p>
+        </div>
+        <h3 class="lab sub" data-c="final.training.programsTitle">Programme und Kostenträger</h3>
+        <ul class="plist"><li><h4 data-c="paths.training.programs.0.name">Return to Sport</h4><p data-c="paths.training.programs.0.text">Schrittweiser Belastungsaufbau nach Unfall, Operation oder Sportverletzung, mit sportartspezifischen Tests.</p></li><li><h4 data-c="paths.training.programs.1.name">Mitgliedschaft</h4><p data-c="paths.training.programs.1.text">Verschiedene Laufzeiten. Auch über epassi und EGYM Wellpass.</p></li><li><h4 data-c="paths.training.programs.2.name">T-RENA</h4><p data-c="paths.training.programs.2.text">Reha-Nachsorge der Deutschen Rentenversicherung: 39 gerätegestützte Einheiten, ein- bis zweimal pro Woche.</p></li><li><h4 data-c="paths.training.programs.3.name">RV Fit</h4><p data-c="paths.training.programs.3.text">Kostenfreies Präventionsprogramm der Deutschen Rentenversicherung für Berufstätige.</p></li><li><h4 data-c="paths.training.programs.4.name">KGG auf Verordnung</h4><p data-c="paths.training.programs.4.text">Krankengymnastik am Gerät, direkt auf der Trainingsfläche.</p></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="praxis">
+    <div class="wrap">
+      <header class="sec__head">
+        <p class="lab" data-c="site.addressLine1">CANDIS Ärztehaus I, 1. OG</p>
+        <h2 class="h" data-c="c.praxisTitle">Die Praxis</h2>
+        <p class="lead" data-c="c.praxisText">Acht Behandlungsräume und 150 m² Trainingsfläche im ersten Obergeschoss des CANDIS Ärztehauses I.</p>
+      </header>
+      <div class="px">
+        <figure class="px-a"><img src="./assets/img/praxis-empfang.webp" alt="Empfang der Praxis Mahmoutes für Physiotherapie und Trainingstherapie im CANDIS Ärztehaus I in Regensburg" loading="lazy" decoding="async"><figcaption data-c="final.praxis.captions.empfang">Empfang der Praxis Mahmoutes für Physiotherapie und Trainingstherapie im CANDIS Ärztehaus I in Regensburg</figcaption></figure>
+        <figure class="px-b"><img src="./assets/img/physio-raum-2.webp" alt="Behandlungsraum für Physiotherapie mit höhenverstellbarer Therapieliege" loading="lazy" decoding="async"><figcaption data-c="final.praxis.captions.raum2">Behandlungsraum für Physiotherapie mit höhenverstellbarer Therapieliege</figcaption></figure>
+        <figure class="px-c"><img src="./assets/img/physio-raum.webp" alt="Heller Behandlungsraum für Krankengymnastik und Manuelle Therapie" loading="lazy" decoding="async" style="object-position:50% 70%"><figcaption data-c="final.praxis.captions.raum">Heller Behandlungsraum für Krankengymnastik und Manuelle Therapie</figcaption></figure>
+        <figure class="px-d"><img src="./assets/img/training-cardio.webp" alt="Trainingsfläche mit Laufband, Ausdauergeräten und Trainingsseil" loading="lazy" decoding="async" style="object-position:50% 60%"><figcaption data-c="final.praxis.captions.cardio">Trainingsfläche mit Laufband, Ausdauergeräten und Trainingsseil</figcaption></figure>
+        <figure class="px-e"><img src="./assets/img/training-geraet.webp" alt="Technogym-Kraftgerät für Training und Krankengymnastik am Gerät (KGG)" loading="lazy" decoding="async" style="object-position:30% 40%"><figcaption data-c="final.praxis.captions.geraet">Technogym-Kraftgerät für Training und Krankengymnastik am Gerät (KGG)</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tint" id="team">
+    <div class="wrap">
+      <header class="sec__head">
+        <p class="lab" data-c="labels.team">Team</p>
+        <h2 class="h" data-c="a.teamTitle">Ein Team für Therapie und Training</h2>
+        <p class="lead" data-c="a.teamText">Dieselben Therapeutinnen und Therapeuten, die Sie behandeln, betreuen auch Ihr Training.</p>
+      </header>
+      <div class="team">
+        <div>
+          <div class="grp">
+            <h3 class="lab grp__l" data-c="final.team.therapy">Therapie und Training</h3>
+            <p class="hint" data-c="final.team.hint">Porträt wählen, um Schwerpunkte und Kurs zu sehen.</p>
+            <ul class="people"><li class="owner"><button class="pp" type="button" data-person="janni" aria-pressed="true" aria-controls="profil"><img src="./assets/img/team/janni.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.0.name">Ioannes</span><span class="pp__r" data-c="team.0.role">Praxisinhaber, Physiotherapeut</span></span></button></li><li><button class="pp" type="button" data-person="isabell" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/isabell.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.1.name">Isabell</span></span></button></li><li><button class="pp" type="button" data-person="veronika" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/veronika.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.2.name">Veronika</span></span></button></li><li><button class="pp" type="button" data-person="julian" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/julian.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.3.name">Julian</span></span></button></li><li><button class="pp" type="button" data-person="maike" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/maike.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.4.name">Maike</span></span></button></li><li><button class="pp" type="button" data-person="helena" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/helena.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.5.name">Helena</span></span></button></li><li><button class="pp" type="button" data-person="marco" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/marco.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.6.name">Marco</span></span></button></li><li><button class="pp" type="button" data-person="lukas" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/lukas.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.7.name">Lukas</span></span></button></li><li><button class="pp" type="button" data-person="samia" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/samia.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.8.name">Samia</span></span></button></li><li><button class="pp" type="button" data-person="marlene" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/marlene.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.9.name">Marlene</span></span></button></li><li><button class="pp" type="button" data-person="teresa" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/teresa.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.10.name">Teresa</span></span></button></li><li><button class="pp" type="button" data-person="sabine" aria-pressed="false" aria-controls="profil"><img src="./assets/img/team/sabine.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.11.name">Sabine</span></span></button></li></ul>
+          </div>
+          <div class="grp">
+            <h3 class="lab grp__l" data-c="labels.reception">Anmeldung und Backoffice</h3>
+            <ul class="people"><li><img src="./assets/img/team/julia.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.12.name">Julia</span><span class="pp__r" data-c="team.12.role">Backoffice</span></span></li><li><img src="./assets/img/team/olga.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.13.name">Olga</span><span class="pp__r" data-c="team.13.role">Anmeldung</span></span></li><li><img src="./assets/img/team/denise.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.14.name">Denise</span><span class="pp__r" data-c="team.14.role">Anmeldung</span></span></li><li><img src="./assets/img/team/pooneh.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.15.name">Pooneh</span><span class="pp__r" data-c="team.15.role">Anmeldung</span></span></li><li><img src="./assets/img/team/leni.webp" alt="" loading="lazy" decoding="async" width="160" height="200"><span class="pp__c"><span class="pp__n" data-c="team.16.name">Leni</span><span class="pp__r" data-c="team.16.role">Anmeldung</span></span></li></ul>
+          </div>
+        </div>
+        <div class="profile" id="profil" aria-live="polite" data-rest>
+          <article class="pf" data-profile="janni">
+          <div class="pf__top">
+            <img src="./assets/img/team/janni.webp" alt="Ioannes" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.0.name">Ioannes</h3><p class="pf__role" data-c="team.0.role">Praxisinhaber, Physiotherapeut</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.mt">Manuelle Therapie</span><i data-c="paths.physio.services.1.short">MT</i></strong><span data-c="paths.physio.services.1.text">Gezielte Handgriffe und Mobilisation bei Funktionsstörungen von Gelenken, Muskeln und Nerven.</span></li><li><strong><span data-c="skillLabels.kgg">KG am Gerät</span><i data-c="paths.physio.services.2.short">KGG</i></strong><span data-c="paths.physio.services.2.text">Training an medizinischen Geräten, etwa nach Operationen, Brüchen oder Gelenkverletzungen.</span></li><li><strong><span data-c="skillLabels.rts">Return to Sport</span></strong><span data-c="paths.training.programs.0.text">Schrittweiser Belastungsaufbau nach Unfall, Operation oder Sportverletzung, mit sportartspezifischen Tests.</span></li></ul>
+          <p class="pf__course"><b data-c="labels.course">Kurs</b>: <span data-c="paths.training.courses.0.name">Core &amp; Mobility</span>, <span data-c="paths.training.courses.0.day">Di</span> <span data-c="paths.training.courses.0.time">20:00</span></p>
+        </article>
+          <article class="pf" data-profile="isabell" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/isabell.webp" alt="Isabell" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.1.name">Isabell</h3><p class="pf__role" data-c="team.1.role">Physiotherapeutin</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.mt">Manuelle Therapie</span><i data-c="paths.physio.services.1.short">MT</i></strong><span data-c="paths.physio.services.1.text">Gezielte Handgriffe und Mobilisation bei Funktionsstörungen von Gelenken, Muskeln und Nerven.</span></li><li><strong><span data-c="skillLabels.kg">Krankengymnastik</span><i data-c="paths.physio.services.0.short">KG</i></strong><span data-c="paths.physio.services.0.text">Aktive und passive Übungen zur Verbesserung von Beweglichkeit, Kraft und Funktion.</span></li></ul>
+          
+        </article>
+          <article class="pf" data-profile="veronika" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/veronika.webp" alt="Veronika" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.2.name">Veronika</h3><p class="pf__role" data-c="team.2.role">Physiotherapeutin</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.mld">Lymphdrainage</span><i data-c="paths.physio.services.3.short">MLD</i></strong><span data-c="paths.physio.services.3.text">Entstauende Behandlung bei Schwellungen, zum Beispiel nach Operationen oder in der Krebsnachsorge.</span></li><li><strong><span data-c="skillLabels.kg">Krankengymnastik</span><i data-c="paths.physio.services.0.short">KG</i></strong><span data-c="paths.physio.services.0.text">Aktive und passive Übungen zur Verbesserung von Beweglichkeit, Kraft und Funktion.</span></li></ul>
+          
+        </article>
+          <article class="pf" data-profile="julian" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/julian.webp" alt="Julian" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.3.name">Julian</h3><p class="pf__role" data-c="team.3.role">Physiotherapeut</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.kgg">KG am Gerät</span><i data-c="paths.physio.services.2.short">KGG</i></strong><span data-c="paths.physio.services.2.text">Training an medizinischen Geräten, etwa nach Operationen, Brüchen oder Gelenkverletzungen.</span></li><li><strong><span data-c="skillLabels.rts">Return to Sport</span></strong><span data-c="paths.training.programs.0.text">Schrittweiser Belastungsaufbau nach Unfall, Operation oder Sportverletzung, mit sportartspezifischen Tests.</span></li><li><strong><span data-c="skillLabels.mt">Manuelle Therapie</span><i data-c="paths.physio.services.1.short">MT</i></strong><span data-c="paths.physio.services.1.text">Gezielte Handgriffe und Mobilisation bei Funktionsstörungen von Gelenken, Muskeln und Nerven.</span></li></ul>
+          
+        </article>
+          <article class="pf" data-profile="maike" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/maike.webp" alt="Maike" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.4.name">Maike</h3><p class="pf__role" data-c="team.4.role">Physiotherapeutin</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.kg">Krankengymnastik</span><i data-c="paths.physio.services.0.short">KG</i></strong><span data-c="paths.physio.services.0.text">Aktive und passive Übungen zur Verbesserung von Beweglichkeit, Kraft und Funktion.</span></li><li><strong><span data-c="skillLabels.atem">Atemtherapie</span><i data-c="paths.physio.services.6.short">KG-AT</i></strong><span data-c="paths.physio.services.6.text">Kräftigt die Atemmuskulatur, etwa bei Asthma, COPD oder Mukoviszidose.</span></li></ul>
+          
+        </article>
+          <article class="pf" data-profile="helena" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/helena.webp" alt="Helena" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.5.name">Helena</h3><p class="pf__role" data-c="team.5.role">Physiotherapeutin</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.mt">Manuelle Therapie</span><i data-c="paths.physio.services.1.short">MT</i></strong><span data-c="paths.physio.services.1.text">Gezielte Handgriffe und Mobilisation bei Funktionsstörungen von Gelenken, Muskeln und Nerven.</span></li><li><strong><span data-c="skillLabels.kmt">Massage</span><i data-c="paths.physio.services.4.short">KMT</i></strong><span data-c="paths.physio.services.4.text">Löst Verspannungen und fördert die Durchblutung, etwa bei haltungsbedingten Beschwerden.</span></li></ul>
+          
+        </article>
+          <article class="pf" data-profile="marco" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/marco.webp" alt="Marco" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.6.name">Marco</h3><p class="pf__role" data-c="team.6.role">Physiotherapeut</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.kgg">KG am Gerät</span><i data-c="paths.physio.services.2.short">KGG</i></strong><span data-c="paths.physio.services.2.text">Training an medizinischen Geräten, etwa nach Operationen, Brüchen oder Gelenkverletzungen.</span></li><li><strong><span data-c="skillLabels.kg">Krankengymnastik</span><i data-c="paths.physio.services.0.short">KG</i></strong><span data-c="paths.physio.services.0.text">Aktive und passive Übungen zur Verbesserung von Beweglichkeit, Kraft und Funktion.</span></li><li><strong><span data-c="skillLabels.bg">Arbeitsunfälle</span><i data-c="paths.physio.services.7.short">BG</i></strong><span data-c="paths.physio.services.7.text">Physiotherapie auf Verordnung des Durchgangsarztes, Kostenträger ist die Berufsgenossenschaft.</span></li></ul>
+          
+        </article>
+          <article class="pf" data-profile="lukas" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/lukas.webp" alt="Lukas" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.7.name">Lukas</h3><p class="pf__role" data-c="team.7.role">Physiotherapeut</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.kgg">KG am Gerät</span><i data-c="paths.physio.services.2.short">KGG</i></strong><span data-c="paths.physio.services.2.text">Training an medizinischen Geräten, etwa nach Operationen, Brüchen oder Gelenkverletzungen.</span></li><li><strong><span data-c="skillLabels.rts">Return to Sport</span></strong><span data-c="paths.training.programs.0.text">Schrittweiser Belastungsaufbau nach Unfall, Operation oder Sportverletzung, mit sportartspezifischen Tests.</span></li></ul>
+          <p class="pf__course"><b data-c="labels.course">Kurs</b>: <span data-c="paths.training.courses.1.name">Kraft-Ausdauer HIIT</span>, <span data-c="paths.training.courses.1.day">Do</span> <span data-c="paths.training.courses.1.time">20:00</span></p>
+        </article>
+          <article class="pf" data-profile="samia" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/samia.webp" alt="Samia" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.8.name">Samia</h3><p class="pf__role" data-c="team.8.role">Physiotherapeutin</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.mld">Lymphdrainage</span><i data-c="paths.physio.services.3.short">MLD</i></strong><span data-c="paths.physio.services.3.text">Entstauende Behandlung bei Schwellungen, zum Beispiel nach Operationen oder in der Krebsnachsorge.</span></li><li><strong><span data-c="skillLabels.kmt">Massage</span><i data-c="paths.physio.services.4.short">KMT</i></strong><span data-c="paths.physio.services.4.text">Löst Verspannungen und fördert die Durchblutung, etwa bei haltungsbedingten Beschwerden.</span></li><li><strong><span data-c="skillLabels.waerme">Wärme &amp; Kälte</span><i data-c="paths.physio.services.5.short">W/K</i></strong><span data-c="paths.physio.services.5.text">Fango, Moor oder Kälte zur Schmerzlinderung und Entzündungshemmung.</span></li></ul>
+          
+        </article>
+          <article class="pf" data-profile="marlene" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/marlene.webp" alt="Marlene" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.9.name">Marlene</h3><p class="pf__role" data-c="team.9.role">Physiotherapeutin</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.kg">Krankengymnastik</span><i data-c="paths.physio.services.0.short">KG</i></strong><span data-c="paths.physio.services.0.text">Aktive und passive Übungen zur Verbesserung von Beweglichkeit, Kraft und Funktion.</span></li><li><strong><span data-c="skillLabels.mt">Manuelle Therapie</span><i data-c="paths.physio.services.1.short">MT</i></strong><span data-c="paths.physio.services.1.text">Gezielte Handgriffe und Mobilisation bei Funktionsstörungen von Gelenken, Muskeln und Nerven.</span></li></ul>
+          
+        </article>
+          <article class="pf" data-profile="teresa" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/teresa.webp" alt="Teresa" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.10.name">Teresa</h3><p class="pf__role" data-c="team.10.role">Physiotherapeutin</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.kg">Krankengymnastik</span><i data-c="paths.physio.services.0.short">KG</i></strong><span data-c="paths.physio.services.0.text">Aktive und passive Übungen zur Verbesserung von Beweglichkeit, Kraft und Funktion.</span></li><li><strong><span data-c="skillLabels.atem">Atemtherapie</span><i data-c="paths.physio.services.6.short">KG-AT</i></strong><span data-c="paths.physio.services.6.text">Kräftigt die Atemmuskulatur, etwa bei Asthma, COPD oder Mukoviszidose.</span></li></ul>
+          <p class="pf__course"><b data-c="labels.course">Kurs</b>: <span data-c="paths.training.courses.2.name">Yoga</span>, <span data-c="paths.training.courses.2.day">Fr</span> <span data-c="paths.training.courses.2.time">17:00</span></p>
+        </article>
+          <article class="pf" data-profile="sabine" hidden>
+          <div class="pf__top">
+            <img src="./assets/img/team/sabine.webp" alt="Sabine" loading="lazy" decoding="async" width="112" height="140">
+            <div><p class="lab" data-c="final.team.profile">Profil</p><h3 class="h" data-c="team.11.name">Sabine</h3><p class="pf__role" data-c="team.11.role">Physiotherapeutin</p></div>
+          </div>
+          <h4 class="lab sub" data-c="labels.focus">Schwerpunkte</h4>
+          <ul class="pf__list"><li><strong><span data-c="skillLabels.mt">Manuelle Therapie</span><i data-c="paths.physio.services.1.short">MT</i></strong><span data-c="paths.physio.services.1.text">Gezielte Handgriffe und Mobilisation bei Funktionsstörungen von Gelenken, Muskeln und Nerven.</span></li><li><strong><span data-c="skillLabels.haus">Hausbesuche</span><i data-c="paths.physio.services.8.short">HB</i></strong><span data-c="paths.physio.services.8.text">Behandlung bei Ihnen zu Hause, wenn Sie die Praxis nicht erreichen können.</span></li><li><strong><span data-c="skillLabels.kg">Krankengymnastik</span><i data-c="paths.physio.services.0.short">KG</i></strong><span data-c="paths.physio.services.0.text">Aktive und passive Übungen zur Verbesserung von Beweglichkeit, Kraft und Funktion.</span></li></ul>
+          
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="kontakt">
+    <div class="wrap contact">
+      <div>
+        <header class="sec__head">
+          <p class="lab" data-c="final.contact.label">Anfrage</p>
+          <h2 class="h" data-c="contact.title">Kontakt</h2>
+          <p class="lead" data-c="contact.text">Wir melden uns schnellstmöglich bei Ihnen.</p>
+        </header>
+        <img src="./assets/img/physio-handtuch.webp" alt="Handtuch mit dem Schriftzug Mahmoutes Physiotherapie &amp; Trainingstherapie auf einer Therapieliege" loading="lazy" decoding="async" class="contact__photo">
+      </div>
+      <div class="contact__form"><form class="cf" data-contact-form novalidate>
+  <fieldset class="cf-path">
+    <legend data-c="contact.labelPath">Ihr Anliegen</legend>
+    <label><input type="radio" name="path" value="physio" id="cf-path-physio"><span data-c="paths.physio.label">Physiotherapie</span></label>
+    <label><input type="radio" name="path" value="training" id="cf-path-training"><span data-c="paths.training.label">Trainingstherapie</span></label>
+  </fieldset>
+  <label class="cf-field" for="cf-name"><span data-c="contact.labelName">Name</span>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required></label>
+  <label class="cf-field" for="cf-reach"><span data-c="contact.labelReach">Telefon oder E-Mail</span>
+    <input id="cf-reach" name="reach" type="text" autocomplete="tel" required></label>
+  <label class="cf-field" for="cf-message"><span data-c="contact.labelMessage">Nachricht (optional)</span>
+    <textarea id="cf-message" name="message" rows="3" placeholder="z. B. Verordnung über 6 × KG, bevorzugt nachmittags"></textarea></label>
+  <input class="cf-hp" type="checkbox" name="botcheck" id="cf-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="cf-consent" for="cf-consent"><input id="cf-consent" name="consent" type="checkbox" required><span data-c="contact.consent">Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verarbeitet werden.</span></label>
+  <p class="cf-error" role="alert" hidden></p>
+  <div class="cf-actions">
+    <button class="cf-btn cf-primary" type="submit" data-send="form" hidden data-c="contact.submit">Anfrage senden</button>
+    <button class="cf-btn cf-primary" type="submit" data-send="whatsapp" data-c="contact.viaWhatsapp">Per WhatsApp senden</button>
+    <button class="cf-btn cf-secondary" type="submit" data-send="mail" data-c="contact.viaMail">Per E-Mail senden</button>
+  </div>
+  <p class="cf-success" role="status" hidden data-c="contact.success">Vielen Dank. Wir melden uns schnellstmöglich bei Ihnen.</p>
+</form></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="brand"><svg class="mk mk-gelenk logo logo-gelenk" viewBox="32 36 176 168" width="176" height="168" fill="currentColor" role="img" aria-label="Mahmoutes Logo"><defs><mask id="lg-gelenk-cut-5"><rect width="240" height="240" fill="#fff" stroke="none"/><circle cx="120" cy="150" r="23" fill="#000" stroke="none"/></mask></defs><polygon mask="url(#lg-gelenk-cut-5)" points="32,204 32,36 64,36 120,120 176,36 208,36 208,204 180,204 180,84 120,174 60,84 60,204"/><circle class="lg-accent" cx="120" cy="150" r="15"/></svg><svg class="mk mk-falte logo logo-falte" viewBox="32 36 176 168" width="176" height="168" fill="currentColor" role="img" aria-label="Mahmoutes Logo"><defs><mask id="lg-falte-cut-6"><rect width="240" height="240" fill="#fff" stroke="none"/><polygon points="24,30 64,90 64,115.2 24,55.2" fill="#000" stroke="none"/><polygon points="216,30 176,90 176,115.2 216,55.2" fill="#000" stroke="none"/></mask></defs><polygon mask="url(#lg-falte-cut-6)" points="32,204 32,36 64,36 120,120 176,36 208,36 208,204 180,204 180,84 120,174 60,84 60,204"/></svg><svg class="mk mk-person logo logo-person" viewBox="32 41 176 175" width="176" height="175" fill="currentColor" role="img" aria-label="Mahmoutes Logo"><g fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M44 204v-66a38 38 0 0 1 76 0a38 38 0 0 1 76 0v66"/><path class="lg-accent-stroke" d="M120 138v66"/></g><circle class="lg-accent" cx="120" cy="60" r="19"/></svg><svg class="mk mk-kurve logo logo-kurve" viewBox="32 58 184 158" width="184" height="158" fill="currentColor" role="img" aria-label="Mahmoutes Logo"><g fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M44 204v-96a38 38 0 0 1 76 0v60"/><path d="M120 168v-60a38 38 0 0 1 76 0v30"/></g><circle class="lg-accent" cx="196" cy="188" r="19"/></svg><span class="brand__n">Mahmoutes</span></div>
+        <p class="foot__sub" data-c="site.sub">Physiotherapie &amp; Trainingstherapie</p>
+        <address><span data-c="site.addressLine1">CANDIS Ärztehaus I, 1. OG</span><br><span data-c="site.addressLine2">Straubinger Str. 24</span>, <span data-c="site.addressLine3">93055 Regensburg</span></address>
+        <a class="more" href="https://www.google.com/maps?cid=17601187838709481450" target="_blank" rel="noopener" data-track="cta_click" data-target="maps" data-pos="footer"><span data-c="labels.route">Route planen</span></a>
+      </div>
+      <div>
+        <h3 class="lab" data-c="a.reachTitle">Direkt erreichen</h3>
+        <div class="reach">
+          <a href="tel:+4994146292050" data-track="cta_click" data-target="call" data-pos="footer"><span data-c="a.phone">Telefon</span><span data-c="site.phone">0941 46292050</span></a>
+          <a href="https://wa.me/4915115677188" target="_blank" rel="noopener" data-track="cta_click" data-target="whatsapp" data-pos="footer"><span data-c="labels.whatsapp">WhatsApp</span><span>+49 151 15677188</span></a>
+          <a href="mailto:info@mahmoutes-physiotherapie.de" data-track="cta_click" data-target="mail" data-pos="footer"><span data-c="labels.mail">E-Mail</span><span data-c="site.email">info@mahmoutes-physiotherapie.de</span></a>
+          <p><span data-c="final.footer.fax">Fax</span><span data-c="site.fax">0941 46292051</span></p>
+        </div>
+      </div>
+      <div>
+        <h3 class="lab" data-c="labels.hours">Öffnungszeiten</h3>
+        <span class="status" data-open-status></span>
+        <table class="hours"><tbody><tr><th scope="row" data-c="site.hours.0.days">Mo</th><td><span data-c="site.hours.0.time">07:00 – 22:00</span></td></tr><tr><th scope="row" data-c="site.hours.1.days">Di – Do</th><td><span data-c="site.hours.1.time">07:00 – 20:00</span></td></tr><tr><th scope="row" data-c="site.hours.2.days">Fr</th><td><span data-c="site.hours.2.time">07:00 – 17:00</span></td></tr><tr><th scope="row" data-c="site.hours.3.days">Sa</th><td><span data-c="site.hours.3.time">09:00 – 14:00</span> <small data-c="site.hours.3.note">nur Mitglieder</small></td></tr></tbody></table>
+        <p class="note" data-c="site.hoursNote">An Feiertagen geschlossen. Betriebsurlaub vom 24.12.2026 bis 03.01.2027.</p>
+      </div>
+      <div>
+        <h3 class="lab" data-c="a.faqTitle">Gut zu wissen</h3>
+        <dl class="faq"><div><dt data-c="faq.0.q">Parken</dt><dd data-c="faq.0.a">Tiefgarage direkt unter dem Ärztehaus.</dd></div><div><dt data-c="faq.1.q">Bus</dt><dd data-c="faq.1.a">Linie 10, Haltestelle Zuckerfabrikstraße, direkt am Haus.</dd></div><div><dt data-c="faq.2.q">Barrierefrei</dt><dd data-c="faq.2.a">Aufzug bis in das erste Obergeschoss.</dd></div><div><dt data-c="faq.3.q">Zuzahlung</dt><dd data-c="faq.3.a">10 € je Verordnung zuzüglich 10 % des Verordnungswerts, sofern Sie nicht befreit sind.</dd></div><div><dt data-c="faq.4.q">Gutscheine</dt><dd data-c="faq.4.a">Erhalten Sie an der Anmeldung.</dd></div></dl>
+      </div>
+    </div>
+    <nav class="foot__legal" aria-label="Rechtliches">
+      <a href="https://mahmoutes-physiotherapie.de/impressum/"><span data-c="labels.imprint">Impressum</span></a>
+      <a href="https://mahmoutes-physiotherapie.de/datenschutz/"><span data-c="labels.privacy">Datenschutz</span></a>
+      <a href="https://www.instagram.com/mahmoutes_physiotherapie/" target="_blank" rel="noopener" data-track="cta_click" data-target="instagram" data-pos="footer">Instagram</a>
+      <span>© Mahmoutes Physiotherapie &amp; Trainingstherapie, Regensburg</span>
+    </nav>
+    <div class="pv">
+      <p class="lab" data-c="final.preview.title">Vorschau</p>
+      
+      <div class="pv__g" role="group" aria-labelledby="pv-theme">
+        <span id="pv-theme" data-c="final.preview.theme">Darstellung</span>
+        <div class="seg"><button type="button" data-theme-set="light" aria-pressed="false"><span data-c="final.preview.light">Hell</span></button><button type="button" data-theme-set="dark" aria-pressed="false"><span data-c="final.preview.dark">Dunkel</span></button></div>
+      </div>
+      <div class="pv__g" role="group" aria-labelledby="pv-logo">
+        <span id="pv-logo" data-c="final.preview.logo">Logo</span>
+        <div class="seg"><button type="button" data-logo-set="gelenk" aria-pressed="false" aria-label="Gelenk" title="Gelenk"><svg class="logo logo-gelenk" viewBox="32 36 176 168" width="176" height="168" fill="currentColor" role="img" aria-label="Mahmoutes Logo" aria-hidden="true"><defs><mask id="lg-gelenk-cut-9"><rect width="240" height="240" fill="#fff" stroke="none"/><circle cx="120" cy="150" r="23" fill="#000" stroke="none"/></mask></defs><polygon mask="url(#lg-gelenk-cut-9)" points="32,204 32,36 64,36 120,120 176,36 208,36 208,204 180,204 180,84 120,174 60,84 60,204"/><circle class="lg-accent" cx="120" cy="150" r="15"/></svg></button><button type="button" data-logo-set="falte" aria-pressed="false" aria-label="Faltung" title="Faltung"><svg class="logo logo-falte" viewBox="32 36 176 168" width="176" height="168" fill="currentColor" role="img" aria-label="Mahmoutes Logo" aria-hidden="true"><defs><mask id="lg-falte-cut-10"><rect width="240" height="240" fill="#fff" stroke="none"/><polygon points="24,30 64,90 64,115.2 24,55.2" fill="#000" stroke="none"/><polygon points="216,30 176,90 176,115.2 216,55.2" fill="#000" stroke="none"/></mask></defs><polygon mask="url(#lg-falte-cut-10)" points="32,204 32,36 64,36 120,120 176,36 208,36 208,204 180,204 180,84 120,174 60,84 60,204"/></svg></button><button type="button" data-logo-set="person" aria-pressed="true" aria-label="i in m" title="i in m"><svg class="logo logo-person" viewBox="32 41 176 175" width="176" height="175" fill="currentColor" role="img" aria-label="Mahmoutes Logo" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M44 204v-66a38 38 0 0 1 76 0a38 38 0 0 1 76 0v66"/><path class="lg-accent-stroke" d="M120 138v66"/></g><circle class="lg-accent" cx="120" cy="60" r="19"/></svg></button><button type="button" data-logo-set="kurve" aria-pressed="false" aria-label="Kurve" title="Kurve"><svg class="logo logo-kurve" viewBox="32 58 184 158" width="184" height="158" fill="currentColor" role="img" aria-label="Mahmoutes Logo" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M44 204v-96a38 38 0 0 1 76 0v60"/><path d="M120 168v-60a38 38 0 0 1 76 0v30"/></g><circle class="lg-accent" cx="196" cy="188" r="19"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Schnellzugriff">
+  <a href="#kontakt" data-set-path="physio" data-track="cta_click" data-target="form" data-pos="sticky"><span data-c="labels.short.physio">Termin</span></a>
+  <a href="#kontakt" data-set-path="training" data-track="cta_click" data-target="form" data-pos="sticky"><span data-c="labels.short.training">Probetraining</span></a>
+  <a class="dock__tel" href="tel:+4994146292050" aria-label="Anrufen: 0941 46292050" data-track="cta_click" data-target="call" data-pos="sticky"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+</nav>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var all = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+  var track = function (name, props) { if (window.Site && window.Site.track) window.Site.track(name, props); };
+  var store = function (key, value) { try { localStorage.setItem(key, value); } catch (err) { /* private mode */ } };
+  var editing = function () { return root.classList.contains('is-editing'); };
+  var press = function (sel, attr, value) { all(sel).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === value ? 'true' : 'false'); }); };
+
+  /* theme: follows the system until one is chosen */
+  var dark = window.matchMedia('(prefers-color-scheme: dark)');
+  var theme = function () { return root.getAttribute('data-theme') || (dark.matches ? 'dark' : 'light'); };
+  var showTheme = function () { press('[data-theme-set]', 'data-theme-set', theme()); };
+  if (dark.addEventListener) dark.addEventListener('change', showTheme);
+  showTheme();
+
+  /* logo: all four marks are in the page, the attribute on <html> shows one */
+  var showLogo = function () { press('[data-logo-set]', 'data-logo-set', root.getAttribute('data-logo') || 'person'); };
+  showLogo();
+
+  /* team: one profile at a time */
+  var wide = window.matchMedia('(min-width: 900px)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var panel = document.getElementById('profil');
+  /* on the phone the panel stays closed until a portrait is chosen, so nobody is marked as chosen yet */
+  if (!wide.matches) press('.pp[data-person]', 'data-person', '');
+  function select(id, how) {
+    var hit = panel.querySelector('[data-profile="' + id + '"]');
+    if (!hit) return;
+    all('[data-profile]').forEach(function (p) { p.hidden = p !== hit; });
+    panel.removeAttribute('data-rest');
+    press('.pp[data-person]', 'data-person', id);
+    var to = how === 'avatar' ? (wide.matches ? document.getElementById('team') : panel) : (wide.matches ? null : panel);
+    if (to) to.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: how === 'avatar' ? 'start' : 'nearest' });
+    track('team_profile', { person: id, source: how });
+  }
+
+  document.addEventListener('click', function (ev) {
+    if (editing()) return;
+    var b = ev.target.closest('[data-theme-set]');
+    if (b) { var v = b.getAttribute('data-theme-set'); root.setAttribute('data-theme', v); store('mah-theme', v); showTheme(); track('theme_changed', { theme: v }); return; }
+    b = ev.target.closest('[data-logo-set]');
+    if (b) { var l = b.getAttribute('data-logo-set'); root.setAttribute('data-logo', l); store('mah-logo', l); showLogo(); track('logo_changed', { logo: l }); return; }
+    b = ev.target.closest('.pp[data-person]');
+    if (b) { select(b.getAttribute('data-person'), 'grid'); return; }
+    b = ev.target.closest('.av[data-person]');
+    if (b) { ev.preventDefault(); select(b.getAttribute('data-person'), 'avatar'); }
+  });
+})();
+</script>
+<script>window.SITE={"variant":"final","base":"./","settings":{"posthogKey":"","posthogHost":"https://eu.i.posthog.com","web3formsKey":"","previewNotice":"Vorschau: Schwerpunkte und Wartezeiten sind Platzhalter."},"site":{"phoneHref":"+4994146292050","whatsapp":"4915115677188","email":"info@mahmoutes-physiotherapie.de","hours":[{"days":"Mo","time":"07:00 – 22:00"},{"days":"Di – Do","time":"07:00 – 20:00"},{"days":"Fr","time":"07:00 – 17:00"},{"days":"Sa","time":"09:00 – 14:00","note":"nur Mitglieder"}],"name":"Mahmoutes"},"labels":{"physio":"Physiotherapie","training":"Trainingstherapie"},"placeholders":{"physio":"z. B. Verordnung über 6 × KG, bevorzugt nachmittags","training":"z. B. Probetraining, bevorzugt dienstags ab 18 Uhr"},"public":true}</script>
+<script src="./assets/js/site.js" defer></script>
+</body>
+</html>
