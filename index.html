@@ -59,7 +59,7 @@ a{text-underline-offset:3px;text-decoration-thickness:1px}
 .hero__title span+span{color:var(--label)}
 .hero__lead{padding:12px var(--pad) 18px;font-size:1.0625rem;line-height:1.45;max-width:44ch}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:1px}
-.duo img{width:100%;aspect-ratio:5/4;object-fit:cover;background:var(--photo)}
+.duo img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--photo)}
 .paths{position:relative;margin:-36px var(--pad) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--blue);color:#fff;--focus:#fff}
 .route{display:grid;grid-template-rows:subgrid;grid-row:span 7;padding:14px 10px 12px;min-width:0}
 .route+.route{border-left:1px solid rgba(255,255,255,.28)}
@@ -74,11 +74,6 @@ a{text-underline-offset:3px;text-decoration-thickness:1px}
 .btn:hover{background:var(--cta-hover)}
 .paths .btn{align-self:end;margin-top:4px;padding-inline:12px;background:#fff;color:var(--navy)}
 .paths .btn:hover{background:#e4ebf3}
-.crew{display:grid;gap:10px;padding:20px var(--pad) 0}
-.crew__faces{display:flex;gap:4px}
-.crew__faces img{width:44px;height:44px;object-fit:cover;object-position:50% 14%;background:var(--photo)}
-.crew p{font-size:.9375rem;line-height:1.45;max-width:52ch}
-.crew a{font-weight:700;white-space:nowrap}
 
 /* sections */
 .sec{padding-block:40px;--sec:var(--bg)}
@@ -261,7 +256,7 @@ figure{margin:0;min-width:0}
   .svc__d{display:block}
   .av{width:30px;height:30px}
   .pair img{height:260px}
-  .duo img{aspect-ratio:2/1}
+  .duo img{aspect-ratio:3/2}
   .px-a{margin-inline:0}
   .px-a figcaption{padding-inline:0}
   .people{gap:14px 10px}
@@ -286,13 +281,12 @@ figure{margin:0;min-width:0}
   .tel{order:2;min-height:44px;padding-inline:14px;box-shadow:inset 0 0 0 1px var(--rule);border-radius:2px}
   .tel:hover{background:var(--bg2)}
 
-  .hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h lead" "h crew" "duo duo" "paths paths";grid-template-rows:1fr auto auto auto;column-gap:48px;max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
+  .hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"h lead" "duo duo" "paths paths";column-gap:48px;max-width:1200px;margin-inline:auto;padding-inline:var(--pad)}
   .hero__h{grid-area:h;padding:52px 0 40px}
   .hero__title{margin-top:12px;font-size:clamp(3.5rem,7vw,5.5rem)}
-  .hero__lead{grid-area:lead;align-self:end;padding:52px 0 0;font-size:1.1875rem}
-  .crew{grid-area:crew;padding:22px 0 40px}
+  .hero__lead{grid-area:lead;align-self:end;padding:52px 0 44px;font-size:1.1875rem}
   .duo{grid-area:duo}
-  .duo img{aspect-ratio:auto;height:clamp(230px,23vw,300px)}
+  .duo img{aspect-ratio:auto;height:clamp(250px,min(31vw,100svh - 430px),400px)}
   .paths{grid-area:paths;margin:-56px 24px 0}
   /* rows shared by both routes: label, name, two rows of facts, button */
   .route{grid-row:span 5;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:22px 24px 22px}
@@ -373,10 +367,17 @@ figure{margin:0;min-width:0}
 @media (min-width:1180px){
   .top .status{display:block}
   .nav{gap:24px;margin-left:24px;font-size:.9375rem}
-  .route{grid-row:span 4;padding-bottom:8px}
-  .route .lab{grid-area:1/1/2/2}
-  .route__n{grid-area:2/1/3/2;font-size:1.625rem}
-  .paths .btn{grid-area:1/2/3/3;margin:0;min-width:0}
+  /* wide screens: headline, lead and the two paths on the left, both photos upright on the right so each shows its whole subject */
+  .hero{grid-template-areas:"h duo" "lead duo" "paths duo";grid-template-rows:auto auto 1fr;column-gap:40px}
+  .hero__h{padding:36px 0 0}
+  .hero__title{font-size:clamp(4rem,6.2vw,5rem)}
+  .hero__lead{align-self:start;padding:14px 0 24px;max-width:46ch}
+  .duo{margin-top:36px;gap:6px;grid-template-rows:minmax(0,1fr)}
+  .duo img{height:100%;min-height:0}
+  .paths{margin:0;align-self:start}
+  .route{padding:20px 20px 22px}
+  .route__n{font-size:1.625rem}
+  .paths .btn{justify-self:stretch;min-width:0}
 }
 </style>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('mah-theme'),l=localStorage.getItem('mah-logo');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(/^(gelenk|falte|person|kurve)$/.test(l))d.setAttribute('data-logo',l)}catch(e){}})()</script>
@@ -398,8 +399,8 @@ figure{margin:0;min-width:0}
     <h1 class="hero__h"><span class="lab" data-c="final.hero.kicker">Physiotherapie &amp; Trainingstherapie in Regensburg</span> <span class="hero__title h"><span data-c="final.hero.titleA">Gesund werden.</span> <span data-c="final.hero.titleB">Gesund bleiben.</span></span></h1>
     <p class="hero__lead" data-c="final.hero.text">Behandlung auf ärztliche Verordnung und betreutes Training unter einem Dach, im CANDIS Ärztehaus I.</p>
     <div class="duo">
-      <img src="./assets/img/physio-behandlung.webp" alt="Physiotherapeut behandelt einen Oberschenkel" width="1000" height="1500" fetchpriority="high" style="object-position:50% 36%">
-      <img src="./assets/img/training-kreuzheben.webp" alt="Training mit der Langhantel auf der Trainingsfläche" width="1000" height="1498" fetchpriority="high" style="object-position:50% 16%">
+      <img src="./assets/img/physio-behandlung.webp" alt="Physiotherapeut behandelt einen Oberschenkel" width="1000" height="1500" fetchpriority="high" style="object-position:60% 36%">
+      <img src="./assets/img/training-kreuzheben.webp" alt="Eine Frau trainiert Kreuzheben mit der Langhantel auf der Trainingsfläche" width="1000" height="1498" fetchpriority="high" style="object-position:90% 16%">
     </div>
     <div class="paths">
       <article class="route">
@@ -414,10 +415,6 @@ figure{margin:0;min-width:0}
         <ul class="facts"><li class="fact"><b data-c="paths.training.facts.0.value">150 m²</b><span data-c="paths.training.facts.0.label">Trainingsfläche mit Technogym-Geräten</span></li><li class="fact"><b data-c="paths.training.facts.1.value">Ab 7 Uhr</b><span data-c="paths.training.facts.1.label">montags bis 22 Uhr geöffnet</span></li><li class="fact"><b data-c="paths.training.facts.2.value">Betreut</b><span data-c="paths.training.facts.2.label">durch Physiotherapeut:innen</span></li><li class="fact"><b data-c="paths.training.facts.3.value">Kostenlos</b><span data-c="paths.training.facts.3.label">Probetraining, unverbindlich</span></li></ul>
         <a class="btn" href="#kontakt" data-set-path="training" data-track="cta_click" data-target="form" data-pos="hero"><span data-c="paths.training.cta">Probetraining vereinbaren</span></a>
       </article>
-    </div>
-    <div class="crew">
-      <div class="crew__faces"><img src="./assets/img/team/janni.webp" alt="" loading="lazy" decoding="async" width="44" height="44"><img src="./assets/img/team/isabell.webp" alt="" loading="lazy" decoding="async" width="44" height="44"><img src="./assets/img/team/veronika.webp" alt="" loading="lazy" decoding="async" width="44" height="44"><img src="./assets/img/team/julian.webp" alt="" loading="lazy" decoding="async" width="44" height="44"><img src="./assets/img/team/maike.webp" alt="" loading="lazy" decoding="async" width="44" height="44"><img src="./assets/img/team/helena.webp" alt="" loading="lazy" decoding="async" width="44" height="44"></div>
-      <p><span data-c="final.hero.team">Zwölf Physiotherapeutinnen und Physiotherapeuten begleiten Sie von der ersten Behandlung bis zum eigenständigen Training.</span> <a href="#team"><span data-c="final.hero.teamLink">Team kennenlernen</span> →</a></p>
     </div>
   </section>
 
@@ -490,9 +487,9 @@ figure{margin:0;min-width:0}
       <div class="split__body">
         <h3 class="sr-only">Drei Trainingsbereiche</h3>
         <div class="areas">
-          <figure class="area area--tall"><img src="./assets/img/training-scheibe.webp" alt="Freies Training" loading="lazy" decoding="async" style="object-position:50% 45%"><figcaption><h4 data-c="paths.training.areas.1.name">Freies Training</h4><p data-c="paths.training.areas.1.text">Langhantel, Kabelzug und Freifläche für funktionelles Training.</p></figcaption></figure>
+          <figure class="area area--tall"><img src="./assets/img/training-betreuung.webp" alt="Kurse" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption><h4 data-c="paths.training.areas.2.name">Kurse</h4><p data-c="paths.training.areas.2.text">Drei Kurse pro Woche, auch für Nichtmitglieder. Anmeldung über die Technogym App.</p></figcaption></figure>
           <figure class="area"><img src="./assets/img/training-zirkel.webp" alt="Zirkel" loading="lazy" decoding="async" style="object-position:50% 60%"><figcaption><h4 data-c="paths.training.areas.0.name">Zirkel</h4><p data-c="paths.training.areas.0.text">Kraft- und Ausdauerzirkel von Technogym. Die Geräte stellen sich auf Ihre gespeicherten Werte ein.</p></figcaption></figure>
-          <figure class="area"><img src="./assets/img/training-betreuung.webp" alt="Kurse" loading="lazy" decoding="async" style="object-position:50% 40%"><figcaption><h4 data-c="paths.training.areas.2.name">Kurse</h4><p data-c="paths.training.areas.2.text">Drei Kurse pro Woche, auch für Nichtmitglieder. Anmeldung über die Technogym App.</p></figcaption></figure>
+          <figure class="area"><img src="./assets/img/training-scheibe.webp" alt="Freies Training" loading="lazy" decoding="async" style="object-position:50% 45%"><figcaption><h4 data-c="paths.training.areas.1.name">Freies Training</h4><p data-c="paths.training.areas.1.text">Langhantel, Kabelzug und Freifläche für funktionelles Training.</p></figcaption></figure>
         </div>
         <h3 class="lab sub" data-c="b.weekTitle">Öffnungszeiten und Kurse</h3>
         <div class="week">
@@ -826,7 +823,13 @@ figure{margin:0;min-width:0}
   showTheme();
 
   /* logo: all four marks are in the page, the attribute on <html> shows one */
-  var showLogo = function () { press('[data-logo-set]', 'data-logo-set', root.getAttribute('data-logo') || 'person'); };
+  var FAV = {"gelenk":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2210%22%20fill%3D%22%23436085%22%2F%3E%3Cg%20transform%3D%22translate(4.36%204.36)%20scale(0.3636)%22%20fill%3D%22%23fff%22%20color%3D%22%23fff%22%3E%3Cdefs%3E%3Cmask%20id%3D%22lg-gelenk-cut%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22150%22%20r%3D%2223%22%20fill%3D%22%23000%22%20stroke%3D%22none%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cpolygon%20mask%3D%22url(%23lg-gelenk-cut)%22%20points%3D%2232%2C204%2032%2C36%2064%2C36%20120%2C120%20176%2C36%20208%2C36%20208%2C204%20180%2C204%20180%2C84%20120%2C174%2060%2C84%2060%2C204%22%2F%3E%3Ccircle%20class%3D%22lg-accent%22%20cx%3D%22120%22%20cy%3D%22150%22%20r%3D%2215%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E","falte":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2210%22%20fill%3D%22%23436085%22%2F%3E%3Cg%20transform%3D%22translate(4.36%204.36)%20scale(0.3636)%22%20fill%3D%22%23fff%22%20color%3D%22%23fff%22%3E%3Cdefs%3E%3Cmask%20id%3D%22lg-falte-cut%22%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3Cpolygon%20points%3D%2224%2C30%2064%2C90%2064%2C115.2%2024%2C55.2%22%20fill%3D%22%23000%22%20stroke%3D%22none%22%2F%3E%3Cpolygon%20points%3D%22216%2C30%20176%2C90%20176%2C115.2%20216%2C55.2%22%20fill%3D%22%23000%22%20stroke%3D%22none%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cpolygon%20mask%3D%22url(%23lg-falte-cut)%22%20points%3D%2232%2C204%2032%2C36%2064%2C36%20120%2C120%20176%2C36%20208%2C36%20208%2C204%20180%2C204%20180%2C84%20120%2C174%2060%2C84%2060%2C204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E","person":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2210%22%20fill%3D%22%23436085%22%2F%3E%3Cg%20transform%3D%22translate(4.36%201.27)%20scale(0.3636)%22%20fill%3D%22%23fff%22%20color%3D%22%23fff%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%2224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M44%20204v-66a38%2038%200%200%201%2076%200a38%2038%200%200%201%2076%200v66%22%2F%3E%3Cpath%20class%3D%22lg-accent-stroke%22%20d%3D%22M120%20138v66%22%2F%3E%3C%2Fg%3E%3Ccircle%20class%3D%22lg-accent%22%20cx%3D%22120%22%20cy%3D%2260%22%20r%3D%2219%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E","kurve":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2210%22%20fill%3D%22%23436085%22%2F%3E%3Cg%20transform%3D%22translate(4.87%200.35)%20scale(0.3478)%22%20fill%3D%22%23fff%22%20color%3D%22%23fff%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%2224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M44%20204v-96a38%2038%200%200%201%2076%200v60%22%2F%3E%3Cpath%20d%3D%22M120%20168v-60a38%2038%200%200%201%2076%200v30%22%2F%3E%3C%2Fg%3E%3Ccircle%20class%3D%22lg-accent%22%20cx%3D%22196%22%20cy%3D%22188%22%20r%3D%2219%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"};
+  var icon = document.querySelector('link[rel="icon"]');
+  var showLogo = function () {
+    var k = root.getAttribute('data-logo') || 'person';
+    press('[data-logo-set]', 'data-logo-set', k);
+    if (icon && FAV[k]) icon.href = FAV[k];
+  };
   showLogo();
 
   /* team: one profile at a time */
